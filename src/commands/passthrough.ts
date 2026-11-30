@@ -25,6 +25,7 @@ export interface PassthroughOptions {
   readonly slots?: number;
   readonly productsTo?: string;
   readonly dsym: boolean;
+  readonly writeBack?: boolean;
 }
 
 export type Wrapped = "xcodebuild" | "run";
@@ -227,7 +228,7 @@ export async function runInSlot(
     unlock(permit.value, env);
     if (ran.isErr()) return err(ran.error);
 
-    const back = writeBack(slot.src, state);
+    const back = options.writeBack === false ? ok({ returned: [], conflicts: [] }) : writeBack(slot.src, state);
     if (back.isErr()) return err(back.error);
     if (back.value.returned.length > 0) {
       deps.stderr.write(

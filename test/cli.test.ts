@@ -421,3 +421,16 @@ test("a Tuist project is generated only for a command that touches it", async ()
   expect((await cli(["run", "--", "true"], { cwd: repo, home, env })).stderr).toContain("tuist generate");
   expect(generated()).toBe(3);
 });
+
+test("a wrapped command can keep its writes in the slot", async () => {
+  const cwd = makeRepo({ "tracked.txt": "source" });
+  const home = scratch();
+  const command = ["sh", "-c", "echo generated > tracked.txt; echo new > generated.txt"];
+  const result = await cli(["run", "--no-write-back", "--", ...command], { cwd, home });
+  expect(result.code).toBe(0);
+  expect(readFileSync(join(cwd, "tracked.txt"), "utf8")).toBe("source");
+  expect(existsSync(join(cwd, "generated.txt"))).toBe(false);
+  const normal = await cli(["run", "--", ...command], { cwd, home });
+  expect(normal.code).toBe(0);
+  expect(readFileSync(join(cwd, "tracked.txt"), "utf8")).toBe("generated\n");
+});

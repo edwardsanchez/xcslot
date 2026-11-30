@@ -76,6 +76,7 @@ export function createProgram(deps: Deps, state: RunState): Command {
           "--products-to <dir>",
           "clone the built products here, with debug symbols; they outlive the slot's next build",
         )
+        .option("--no-write-back", "keep files written by the wrapped command inside the slot")
         .option(
           "--no-dsym",
           "hand products out without debug symbols (faster, but a debugger may show wrong lines later)",
@@ -95,6 +96,7 @@ export function createProgram(deps: Deps, state: RunState): Command {
         .action(async (args, options) => {
           const passthrough: PassthroughOptions = {
             dsym: options.dsym,
+            writeBack: options.writeBack,
             ...(options.from !== undefined && { from: options.from }),
             ...(options.wait !== undefined && { wait: options.wait }),
             ...(options.slots !== undefined && { slots: Math.max(1, options.slots) }),

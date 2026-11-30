@@ -1,0 +1,13 @@
+method,worktree,stage,seconds,xcodeSeconds,success,swiftPerFile,scheme,destination
+direct,direct-a,cold,117.831,116.961,True,3022,IceCubesApp,"Any iOS Simulator Device (arm64, x86_64)"
+direct,direct-a,warm1,17.811,16.589,True,2882,IceCubesApp,"Any iOS Simulator Device (arm64, x86_64)"
+direct,direct-a,warm2,3.152,2.663,True,2882,IceCubesApp,"Any iOS Simulator Device (arm64, x86_64)"
+direct,direct-a,warm3,2.292,1.802,True,2882,IceCubesApp,"Any iOS Simulator Device (arm64, x86_64)"
+wrapped,wrapped-a,cold,124.629,109.564,True,3022,IceCubesApp,"Any iOS Simulator Device (arm64, x86_64)"
+wrapped,wrapped-a,warm1,24.33,14.548,True,0,IceCubesApp,"Any iOS Simulator Device (arm64, x86_64)"
+wrapped,wrapped-a,warm2,18.806,8.37,True,0,IceCubesApp,"Any iOS Simulator Device (arm64, x86_64)"
+wrapped,wrapped-a,warm3,16.41,9.028,True,0,IceCubesApp,"Any iOS Simulator Device (arm64, x86_64)"
+wrapped,wrapped-b,fresh,23.827,11.897,True,0,IceCubesApp,"Any iOS Simulator Device (arm64, x86_64)"
+direct,direct-b,fresh,111.472,110.356,True,3022,IceCubesApp,"Any iOS Simulator Device (arm64, x86_64)"
+wrapped,wrapped-c,fresh,27.224,13.972,True,0,IceCubesApp,"Any iOS Simulator Device (arm64, x86_64)"
+wrapped,wrapped-d,fresh,17.288,8.799,True,0,IceCubesApp,"Any iOS Simulator Device (arm64, x86_64)"
